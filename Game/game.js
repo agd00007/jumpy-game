@@ -11,6 +11,7 @@ let marioX = 20;
 let marioY = 400;
 let marioWidth = 120;
 let marioHeight = 180;
+let marioSpeed=2
 
 
 
@@ -61,6 +62,9 @@ let marginHeight = 10;
 
 let timer=20;
 let timerRunning=true
+
+//controles
+let controlInverted=false
 
 // Difficulty
 let difficulty = localStorage.getItem("difficulty") || "easy";
@@ -127,15 +131,15 @@ function draw() {
    
 
     // Mario movement
-    if (rightPressed) marioX += 2;
-    if (leftPressed) marioX -= 2;
+    if (rightPressed) marioX += marioSpeed;
+    if (leftPressed) marioX -= marioSpeed ;
 
     if (isJumping) {
         marioY += jumpVelocityY;
         jumpVelocityY += gravity;
 
-        if (rightPressed) marioX += 8;
-        if (leftPressed) marioY -= 8;
+        if (rightPressed) marioX += marioSpeed * 4;
+        if (leftPressed) marioY -=  marioSpeed * 4;
     }
 
     if (marioY >= ground) {
@@ -155,6 +159,8 @@ document.addEventListener("keydown", keyPressed);
 document.addEventListener("keyup", keyNotPressed);
 
 function keyPressed(e) {
+
+if(!controlInverted){
     if (e.key === "ArrowRight")
          rightPressed = true;
     else if (e.key === "ArrowLeft") 
@@ -164,9 +170,26 @@ function keyPressed(e) {
         jumpVelocityY = jumpStrength;
     } else if (e.key === "ArrowDown")
          downPressed = true;
+
+}else{
+    if(e.key==="ArrowRight")
+        leftPressed=true;
+    else if (e.key === "ArrowLeft")
+        rightPressed===true;
+
+    else if (e.key === "ArrowUp" && !isJumping){
+        isJumping=true;
+        jumpVelocity=jumpStrength
+
+    }else if (e.key==="ArrowDown")
+        upPressed=true
+}
 }
 
 function keyNotPressed(e) {
+
+    if(!controlInverted){ 
+
     if (e.key === "ArrowRight") 
         rightPressed = false;
     else if (e.key === "ArrowLeft") 
@@ -175,16 +198,26 @@ function keyNotPressed(e) {
         upPressed = false;
     else if (e.key === "ArrowDown") 
         downPressed = false;
+
+}else{
+    if(e.key==="ArrowRight")
+        leftPressed=false;
+    else if(e.key === "ArrowLeft")
+        rightPressed=false
+    else if( e.key === "ArrowUp")
+        downPressed=false
+     else if (e.key === "ArrowDown") 
+        upPressed = false;
+}
 }
 
 
 
 // Star collision
 
-function starCollision(){
-
-    stars.forEach(star=>{
-        if (!star.visible)return;
+function starCollision() {
+    stars.forEach((star, index) => {
+        if (!star.visible) return;
 
         let touching =
             marioX < star.x + star.w &&
@@ -192,13 +225,22 @@ function starCollision(){
             marioY < star.y + star.h &&
             marioY + marioHeight > star.y;
 
-        if(touching && isJumping){
-            star.visible=false;
-            crashes ++;
-        }
+        if (touching && isJumping) {
+            star.visible = false;
+            crashes++;
 
-    })
+           
+            if ([2, 4, 6].includes(index)) {
+                changeSpedd();
+            }
+
+            if([3, 5].includes(index)){
+                changeControls()
+            }
+        }
+    });
 }
+
 
 
 
@@ -236,12 +278,13 @@ function resetGame() {
     timerRunning = true;
 
     
-    stars.forEach(start => 
-        start.visible = true);
+    stars.forEach(start => {
+        start.visible = true;
 
     
     marioX = 20;
     marioY = 400;
+    })
 
     const modal = document.querySelector("#modal");
     modal.style.display = "none";
@@ -251,6 +294,27 @@ function resetGame() {
     canvas.classList.remove("none");
     draw();
 }
+
+function changeSpedd (){
+   marioSpeed=0.1
+
+   setTimeout(()=>{
+    marioSpeed=2
+   },2000)
+
+}
+
+function changeControls(){
+    if (controlInverted) return
+    
+    controlInverted=true
+
+     setTimeout(() => {
+        controlInverted = false;
+    }, 3000);
+
+}
+
 
 backgroundImg.onload = () => {
     

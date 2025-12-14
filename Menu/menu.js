@@ -4,8 +4,8 @@ const closeBtn = document.querySelector('.close');
 const firstButtonBtn = document.querySelector('.first-button');
 const secondButtonBtn = document.querySelector('.second-button');
 const thirdButtonBtn = document.querySelector('.third-button');
-const retryButtonBtn=document.querySelector("#resart")
-const menuButtonBtn=document.querySelector("#menu")
+const retryButtonBtn=document.querySelector(".resart")
+const menuButtonBtn=document.querySelector(".menu")
 
 
 startBtn.addEventListener("click", () => {
