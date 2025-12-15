@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./menu/menu.css" />
+    
     <title>Jumping Game</title>
 </head>
 <body>
@@ -26,8 +27,23 @@
         </div>
     </div>
 
+
+    <div class="modal">
+        <h2>Juego terminado</h2>
+        <p class="stars"> Has conseguido X estrellas </p>
+
+        <div class="modal-buttons">
+
+            <button class="resart"> Reintentar </button>
+            <button class="menu"> Ir al menú</button>
+
+        </div>
+       
+
+    </div>
+
     
-    <canvas id="gameCanvas" width="800" height="400" class="none"></canvas>
+    <canvas class="gameCanvas" width="800" height="400" class="none"></canvas>
 
     <script src="./game/game.js"></script>
     <script src="./menu/menu.js"></script>
