@@ -6,14 +6,24 @@ const secondButtonBtn = document.querySelector('.second-button');
 const thirdButtonBtn = document.querySelector('.third-button');
 const retryButtonBtn=document.querySelector(".resart")
 const menuButtonBtn=document.querySelector(".menu")
+const secondContainer = document.querySelector(".second-container");
+
+
+const modal = document.querySelector(".modal");
+const starsText = document.querySelector(".stars");
+const mainContainer = document.querySelector(".main-container");
+const gameCanvas = document.querySelector(".gameCanvas");
+
+
+
 
 
 startBtn.addEventListener("click", () => {
     setDifficulty();
 
-    document.querySelector(".main-container").classList.add("none");
-    document.querySelector(".second-container").classList.add("none");
-    document.getElementById("gameCanvas").classList.remove("none");
+    mainContainer.classList.add("none");
+    secondContainer.classList.add("none");
+    gameCanvas.classList.remove("none");
 
     resetGame();
 
@@ -36,7 +46,7 @@ startBtn.addEventListener("click", () => {
 
 
 optionsBtn.addEventListener("click", () => {
-    document.querySelector(".second-container").classList.remove("none");
+    secondContainer.classList.remove("none");
 });
 
 
@@ -44,7 +54,7 @@ closeBtn.addEventListener("click", () => {
 
     setDifficulty()
 
-    document.querySelector(".second-container").classList.add("none");
+    secondContainer.classList.add("none");
 });
 
 
@@ -67,14 +77,9 @@ thirdButtonBtn.addEventListener("click", () => {
 
 retryButtonBtn.addEventListener("click", resetGame);
 
-menuButtonBtn.addEventListener("click", ()=>{
-    document.getElementById("gameCanvas").classList.add("none");
-    document.getElementById("modal")
-    modal.classList.add("none");         
-    modal.style.display = "none";
-    
-
-    document.querySelector(".main-container").classList.remove("none")
-
-})
+menuButtonBtn.addEventListener("click", () => {
+    gameCanvas.classList.add("none");
+    modal.classList.add("none");
+    mainContainer.classList.remove("none");
+});
 
