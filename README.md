@@ -71,4 +71,24 @@ jumpy-game/
 ├── index.html           # Main application entry point
 └── README.md            # Project documentation
 ```
+## ⚙️ Difficulty System
 
+The game includes three difficulty levels:
+
+- **Easy**
+- **Medium**
+- **Hard**
+
+The selected difficulty is stored in the browser using `localStorage`, allowing the game configuration to persist between interactions.
+
+The difficulty level is applied when the game starts and affects gameplay behavior.
+
+
+## ▶️ Running the Game
+
+This project runs directly in the browser.
+
+1. Clone or download the repository.
+2. Open the project folder.
+3. Open `index.html` in a web browser.
+4. Select a difficulty level and start the game.
